@@ -123,7 +123,7 @@ ENV_RECORD=(
     "fa.arch=${GPU_TUNED_FA_ARCH}"
     "build.no_ptx=${FLASH_ATTN_NO_PTX}"
     "build.force_build=${FLASH_ATTENTION_FORCE_BUILD}"
-    "build.tuned_common=$(cut -c1-12 tuned/common.sh.sha)"
+    "build.tuned_common=$(python3 -c 'import json; print(json.load(open("tuned/vendor.json"))["commit"][:12])')"
 )
 for so in "${STAMP_LIBS[@]}"; do
     # fork.commit is the commit the wheel was built from, not HEAD at packaging (package-info.txt has both).

@@ -20,10 +20,10 @@ CUDA_TAG=cu134 bash tuned/publish.sh gb10      # publishes exactly what release.
 |---|---|
 | `env.sh` | device, toolkit and tree setup; sourced by every script |
 | `repo.env` | flash-attention-only settings: upstream ref, the arch spelling `setup.py` takes (`GPU_TUNED_FA_ARCH`, `121a` for gb10) |
-| `common.sh`, `sync-common.sh`, `common-data/` | vendored from tuned-common; refresh with `bash tuned/sync-common.sh sync` |
+| `common.sh`, `common-data/`, `vendor.json` | vendored from tuned-common; refresh with `python3 tools/vendor.py --repo <this repo> sync`, run from a tuned-common checkout |
 | `build.sh`, `wheel.sh`, `full_test.sh`, `package.sh`, `smoke_test.sh`, `release.sh`, `publish.sh` | the stages above (`build.sh` prepares the venv, then `wheel.sh` compiles) |
 | `numeric_check.py` | numeric comparison used by the test stage |
-| `compliance.conf` | attestations for the checks `tools/tuned_compliance.sh` cannot make mechanically |
+| `compliance.conf` | attestations for the checks `tools/tuned_compliance.py` cannot make mechanically |
 
 ## Build venv and gates
 
